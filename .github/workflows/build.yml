@@ -6,6 +6,12 @@ jobs:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v5
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run unit tests
+        run: go test ./...
       - name: Build docker image
         run: docker build -t our-home-server:latest .
       - name: Stop and remove old container
@@ -28,4 +34,5 @@ jobs:
             -e DB_NAME=$DB_NAME \
             -e DB_HOST=$DB_HOST \
             -e DB_PORT=$DB_PORT \
+            -e ENVIRONMENT=production \
             our-home-server:latest

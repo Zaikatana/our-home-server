@@ -14,11 +14,13 @@ import (
 var db *gorm.DB
 var err error
 
+const ProdEnvironment = "production"
+
 func InitPostgresDb() {
 	err = godotenv.Load(".env")
 
-	if err != nil {
-		log.Print("Error loading .env file", err)
+	if os.Getenv("ENVIRONMENT") != ProdEnvironment && err != nil {
+		log.Fatal("Error loading .env file", err)
 	}
 
 	var (
@@ -36,5 +38,15 @@ func InitPostgresDb() {
 		log.Fatal(err)
 	}
 
-	db.AutoMigrate(&Room{}, &Item{}, &Comment{})
+	// Register the many2many join table before migrating so the join table is
+	// created with the correct schema, and so transaction/owner queries work.
+	db.SetupJoinTable(&Transaction{}, "Owners", &TransactionOwner{})
+
+	if err := RunMigrations(db); err != nil {
+		log.Fatal(err)
+	}
+
+	if err := Seed(db); err != nil {
+		log.Fatal(err)
+	}
 }

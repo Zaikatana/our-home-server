@@ -16,5 +16,8 @@ func main() {
 	routers.InitItemsRouter(r)
 	routers.InitRoomsRouter(r)
 	routers.InitCommentsRouter(r)
+	routers.InitTransactionsRouter(r)
+	routers.InitTransactionCategoriesRouter(r)
+	routers.InitOwnersRouter(r)
 	r.Run("0.0.0.0:3001")
 }
