@@ -19,5 +19,8 @@ func main() {
 	routers.InitTransactionsRouter(r)
 	routers.InitTransactionCategoriesRouter(r)
 	routers.InitOwnersRouter(r)
+	routers.InitGoalsRouter(r)
+	routers.InitConfigRouter(r)
+	routers.InitReportingRouter(r)
 	r.Run("0.0.0.0:3001")
 }

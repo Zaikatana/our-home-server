@@ -23,6 +23,24 @@ func RunMigrations(database *gorm.DB) error {
 				return tx.Migrator().DropColumn(&Transaction{}, "Description")
 			},
 		},
+		{
+			ID: "20260630_add_goals_table",
+			Migrate: func(tx *gorm.DB) error {
+				return tx.Migrator().CreateTable(&Goal{})
+			},
+			Rollback: func(tx *gorm.DB) error {
+				return tx.Migrator().DropTable(&Goal{})
+			},
+		},
+		{
+			ID: "20260630_add_config_table",
+			Migrate: func(tx *gorm.DB) error {
+				return tx.Migrator().CreateTable(&Config{})
+			},
+			Rollback: func(tx *gorm.DB) error {
+				return tx.Migrator().DropTable(&Config{})
+			},
+		},
 	})
 
 	m.InitSchema(func(tx *gorm.DB) error {
@@ -34,6 +52,8 @@ func RunMigrations(database *gorm.DB) error {
 			&Owner{},
 			&Transaction{},
 			&TransactionOwner{},
+			&Goal{},
+			&Config{},
 		)
 	})
 
